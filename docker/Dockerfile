@@ -28,6 +28,9 @@ ros-humble-pcl-conversions \
 ros-humble-visualization-msgs \
 libeigen3-dev
 
+RUN apt update
+RUN apt install ros-humble-rviz2* -y
+
 COPY unilidar_sdk /root/turtlebot3_ws/src/unilidar_sdk
 COPY point_lio_ros2 /root/turtlebot3_ws/src/point_lio_ros2
 
@@ -44,4 +47,5 @@ RUN echo "source /ros_entrypoint.sh" >> /root/.bashrc
 #RUN echo 'export ROS_DOMAIN_ID=30 #TURTLEBOT3' >> /root/.bashrc  
 #RUN echo 'export LDS_MODEL=LDS-01' >> /root/.bashrc  
 RUN echo 'export TURTLEBOT3_MODEL=burger' >> /root/.bashrc
-RUN echo "source /root/turtlebot3_ws/install/setup.bash" >> /root/.bashrc    
+RUN echo "source /root/turtlebot3_ws/install/setup.bash" >> /root/.bashrc  
+RUN echo "set +e" >> /root/.bashrc   

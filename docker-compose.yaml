@@ -11,7 +11,7 @@ services:
     stdin_open: true
     tty: true  
     environment:
-      - DISPLAY=${DISPLAY}
+      - DISPLAY=:0
       - QT_X11_NO_MITSHM=1
       - XAUTHORITY=${XAUTH}
       - ROS_DOMAIN_ID=30
